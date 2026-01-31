@@ -1,5 +1,6 @@
 from fixtures.auth.api import AuthUser
 from fixtures.balance.api import UserBalance
+from fixtures.favorite_items.api import FavoriteItems
 from fixtures.magazine.api import StoreMagazine
 from fixtures.pay.api import BuyItem
 from fixtures.register.api import Register
@@ -24,3 +25,4 @@ class Application:
         self.store_items = StoreItems(self)
         self.operations_with_user_balance = UserBalance(self)
         self.buying_product = BuyItem(self)
+        self.favorite_items = FavoriteItems(self)

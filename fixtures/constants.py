@@ -19,3 +19,5 @@ class ResponseText:
     MESSAGE_ITEM_NOT_FOUND = "Item not found"
     MESSAGE_BALANCE_NOT_FOUND = "Balance not found. Add money for user."
     MESSAGE_NO_MONEY = "Not enough money. Your balance is {}, item cost {}"
+    MESSAGE_ITEM_ADDED_TO_FAVORITES = "Item added to favorites successfully."
+    MESSAGE_ITEM_REMOVED_FROM_FAVORITES = "Item removed from favorites successfully."

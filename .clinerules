@@ -1,0 +1,262 @@
+# Table of Contents
+
+1. [Project Structure](#project-structure)
+2. [Main Project Modules](#main-project-modules)
+3. [Key Entities and Terms](#key-entities-and-terms)
+4. [Constraints](#constraints)
+5. [Code Requirements](#code-requirements)
+6. [Response Format](#response-format)
+7. [Typical Tasks](#typical-tasks)
+8. [Verification Actions](#verification-actions)
+
+---
+
+# Project Structure
+
+The project is an API testing example for the OTUS AI-Dev-Tools course with a modular architecture divided into functional components.
+The structure is based on the division into a `tests/` directory containing tests for various API endpoints (authentication, balance, store, payments, registration, and user information), and a `fixtures/` directory where common resources, data models, and API calls are organized.
+The project uses pytest as the main framework, configured through `pytest.ini` and `conftest.py`, and applies type hints to improve code readability and support modular architecture.
+
+
+# Main Project Modules
+
+**Main project directories:**
+
+1. **`fixtures/`** - contains common resources and configuration for tests
+   - `app.py` - application configuration
+   - `base.py` - basic configuration
+   - `common_models.py` - common data models
+   - `constants.py` - project constants
+   - `requests.py` - utilities for HTTP requests
+   - `validator.py` - validation utilities
+   - Subdirectories for functional areas:
+     - `auth/` - user authentication
+     - `balance/` - user balance management
+     - `magazine/` - store management
+     - `pay/` - payment processing
+     - `register/` - user registration
+     - `store_item/` - individual item management
+     - `store_items/` - list of items management
+     - `userInfo/` - user information management
+   - Each subdirectory contains `api.py` (API calls) and `model.py` (data models)
+
+2. **`tests/`** - contains tests grouped by functional areas
+   - `authorization/` - authentication tests
+   - `pay_item/` - payment item tests
+   - `register/` - registration tests
+   - `store_item/` - item management tests
+   - `store_items/` - items list tests
+   - `store_magazine/` - store tests
+   - `user_balance/` - user balance tests
+   - `user_info/` - user information tests
+   - Each directory contains test files corresponding to functionality
+
+3. **`common/`** - common utilities and decorators
+   - `deco.py` - test decorators
+   - `__init__.py` - module initialization
+
+4. **Root configuration files:**
+   - `conftest.py` - global fixtures for pytest
+   - `pytest.ini` - pytest configuration
+   - `requirements.txt` - project dependencies
+   - `.pre-commit-config.yaml` - pre-commit hooks configuration
+   - `.gitignore` - Git rules
+   - `README.md` - project documentation
+   
+# Key Entities and Terms
+
+## API testing example
+- Practical implementation of a test base for REST API, created as part of the OTUS AI-Dev-Tools course.
+
+## REST API
+- Architectural style for software component interaction based on data transfer in JSON format.
+
+## pytest
+- Python framework used for writing and executing tests. It is the foundation of the project's test environment.
+
+## fixtures
+- Pytest mechanism for creating and managing test data and setting up the test environment. Allows reusing test setup code.
+
+## modular architecture
+- Code organization principle where the system is divided into independent, loosely coupled modules. In the project, tests are grouped by functional areas.
+
+## Factory pattern
+- Design pattern used in the project for creating test data. Allows creating objects with a common interface.
+
+## Fixture pattern
+- Pattern applied for test environment setup. In the project, it is used through pytest mechanisms.
+
+## Page Object pattern
+- Pattern applied for organizing API calls. Encapsulates API interaction logic in separate objects.
+
+## type hints
+- Type data indications in Python code, improving code readability and supporting static type checking.
+
+## test data
+- Data used during test execution. In the project, it is organized through models and factories.
+
+## data models
+- Structured representation of API data. Used for server response validation.
+
+## API calls
+- Requests to API endpoints for retrieving or sending data. In the project, they are encapsulated in corresponding modules.
+
+## authentication
+- User identity verification process. Implemented through the `auth/` module.
+
+## user balance
+- User's financial account that can be replenished or used for payments. Implemented in the `balance/` module.
+
+## store
+- System for managing goods and stores. Implemented in `magazine/`, `store_item/` and `store_items/` modules.
+
+## payments
+- Financial transaction processing. Implemented in the `pay/` module.
+
+## registration
+- Process of creating a new user in the system. Implemented in the `register/` module.
+
+## user information
+- User data stored in the system. Implemented in the `userInfo/` module.
+
+## endpoint
+- API endpoint to which HTTP requests can be sent. Each project module tests several endpoints.
+
+## configuration
+- Test environment settings, including application parameters and test data. Stored in `conftest.py`, `pytest.ini` files
+
+
+# Constraints
+
+## Never change the project structure without clarifying questions
+- The decision to change the project structure is made by a human
+
+## Never change requirements.txt
+- dependencies should remain unchanged
+
+## Never leave passwords and tokens in the code
+- All secrets must be stored in environment variables
+
+## Never store test data in the code
+- All data must be stored separately from test code
+
+## Never test business logic in API tests
+- API tests only test the contract
+
+## Never invent your own attributes for test objects
+- Tests for non-existent attributes will fail
+
+# Code Requirements
+
+## Strictly follow PEP 8 instructions
+
+## Always choose a solution that follows the pythonic way
+
+## Docstrings in Google standard for all public methods
+
+## Always validate REST responses only through models
+
+## Always use type-hints
+
+## Always create a test class in new test files
+
+## Create positive tests first, then negative ones
+
+
+# Response Format
+
+## Create a plan
+
+## Make changes
+
+## Explain changes
+
+
+# Typical Tasks
+
+## Creating a test class for testing a new feature
+
+### Example prompt:
+    Create a new class for testing user groups
+
+### Response format:
+
+	1. Implementation plan
+	
+	2. Code example
+		```
+		import pytest
+
+		from fixtures.common_models import MessageResponse
+		from fixtures.constants import ResponseText
+
+
+		class TestUserGroups:
+			pass
+		```
+	
+	3. Solution explanation
+	
+## Creating a new positive test
+
+	### Example prompt:
+    Create a new test for user registration
+
+	### Response format:
+
+	1. Implementation plan
+	
+	2. Code example
+		```
+		@pytest.mark.positive
+		def test_auth_user_with_valid_data(self, app, register_user):
+			"""
+			Steps.
+			1. Register new user
+			2. Try to access to store with valid data
+			3. Check that status code is 200
+			4. Check response
+			"""
+			res = app.auth.login(data=register_user.user)
+			assert res.status_code == 200, "Check status code"
+		```
+	3. Solution explanation
+
+## Creating a new negative test
+
+	### Example prompt:
+    Create a new test for checking information about a non-existent record
+
+	### Response format:
+
+	1. Implementation plan
+	
+	2. Code example
+		```
+		@pytest.mark.negative
+		def test_get_info_about_non_existent_item(self, app, item):
+        """
+        Steps.
+            1. Register new user
+            2. Access to store with valid data
+            3. Add user info
+            4. Add store
+            5. Add item
+            6. Try to get info about non-existent item
+            7. Check that status code is 404
+            8. Check response
+        """
+        res = app.operations_with_store_item.get_item(
+            name_item="MMMdnfnfnf",
+            header=item.header,
+            type_response=MessageResponse,
+        )
+        assert res.status_code == 404
+        assert res.data.message == ResponseText.MESSAGE_ITEM_NOT_FOUND
+		```
+	3. Solution explanation
+
+
+# Verification Actions
+
+## Each new function's Docstrings must contain the line 'generated by AI'
